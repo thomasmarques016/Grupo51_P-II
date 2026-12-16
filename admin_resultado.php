@@ -1,8 +1,10 @@
 <html> <!-- comeco da pagina -->
+    
 <head> <!-- informacoes da pagina -->
 <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> <!-- o meta diz-nos que o conteudo está em UTF-8 (aparecem os acentos) -->
 <title>FIFAIS - Registar resultado</title> <!-- texto que aparece no separador do browser -->
 </head> <!-- acabam as informacoes da pagina -->
+
 <body> <!-- comeca o conteudo visivel -->
 <h2>Registar resultado de um jogo</h2> <!-- meter o titulo grande (</h2>) -->
  
