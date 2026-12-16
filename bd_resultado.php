@@ -119,10 +119,10 @@ class Resultados extends BDMundial {
     $sel1 = $selecoes[0];
     $sel2 = $selecoes[1];
 
-    // resultado no formato 'x-y'
+    // guardamos o resultado no formato 'x-y'
     $resultado = $golos1 . "-" . $golos2;
 
-    // vencedora: a selecao com mais golos (NULL em caso de empate)
+    // determinar a selecao vencedora (NULL em caso de empate)
     if ($golos1 > $golos2) {
         $vencedora = "'" . $sel1["NOME"] . "'";
     } elseif ($golos2 > $golos1) {
@@ -131,7 +131,7 @@ class Resultados extends BDMundial {
         $vencedora = "NULL";
     }
 
-    // 1- gravar o resultado no jogo (o trigger T2 valida)
+    // 1 fazemos update do resultado no jogo (o trigger T2 valida)
     $sql = "UPDATE jogo SET RESULTADO = '$resultado', VENCEDORA = $vencedora
             WHERE NUM_JOGO = $num_jogo";
     // o T2 vai verificar tudo e se recusar o executarSQL vai devlver false e a pagina vai mostrar a mensagem com o ultimo erro        
@@ -139,7 +139,7 @@ class Resultados extends BDMundial {
         return false;
     }
 
-    // 2- recalcular vitórias, empates e derrotas das duas seleções
+    // 2 recalculamos as vitórias, os empates e as derrotas das duas seleções
     $ids = $sel1["SELECAO_ID"] . ", " . $sel2["SELECAO_ID"];
     $sql = "UPDATE selecao s
             SET VITORIAS = (SELECT COUNT(*) FROM jogo j, jogo_selecao_disputa d
@@ -161,7 +161,7 @@ class Resultados extends BDMundial {
         return false;
     }
 
-    // 3- recalcular os pontos (3 pontos por vitoria, 1 ponto por empate)
+    // 3 recalculamos os pontos (3 pontos por vitoria, 1 ponto por empate)
     $sql = "UPDATE selecao SET PONTOS = 3 * VITORIAS + EMPATES WHERE SELECAO_ID IN ($ids)";
     return $this->executarSQL($sql);
   }
