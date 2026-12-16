@@ -36,7 +36,7 @@ if (isset($_GET["jogo"])) {
  
 <!-- menu para escolher o jogo -->
 <form method="get" action="admin_resultado.php">
-    <label for="jogo">Jogo:</label><br/> <!-- tescrevemos "Jogo:" e mudamos de linha -->
+    <label for="jogo">Jogo:</label><br/> <!-- escrevemos "Jogo:" e mudamos de linha -->
     <select name="jogo" id="jogo">  <!-- o menu, o name="jogo" é o nome com que o valor é enviado ($_GET["jogo"]) -->
         <option value="0">-- escolha um jogo --</option>
         <?php $resultados->listarJogos($escolhido); ?> <!-- as opções dos jogos são listadas pela função listarJogos -->
@@ -67,14 +67,14 @@ if ($escolhido > 0) {
 }
 ?>
  
-<!-- tabela das classificacoes, e sempre visivel e atualizada depois de guardar
+<!-- tabela das classificações, sempre visível e atualizada depois de guardar -->
 <h3>Classificação atual</h3>
 <?php
 $resultados->listarClassificacao(); // escreve as tabela
 $resultados->fecharBD(); // fecha a BD ja que nao ha mais querys
 ?>
 
-// links para voltar ao menu do portal ou a pagina inicial -->
+<!-- links para voltar ao menu do portal ou à página inicial -->
 <br> <!-- troca de linha -->
 <a href="admin.php">voltar ao Portal do Administrador</a> | <a href="index.php">voltar ao início</a>
 </body> <!-- acaba conteudo visivel -->
