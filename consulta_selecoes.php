@@ -38,7 +38,7 @@ $nome  = isset($_POST["nome"])  ? trim($_POST["nome"]) : "";
 $selecoes = $consulta->selecoes($grupo, $nome);
 
 if (count($selecoes) > 0) {
-    echo "<table border=1 cellpadding=8 cellspacing=0>\n";
+    echo "<table border=1 cellpadding=6 cellspacing=0>\n";
     echo "<tr><th>Seleção</th><th>Grupo</th><th>V</th><th>E</th><th>D</th><th>Pontos</th></tr>\n";
     foreach ($selecoes as $s) {
         echo "<tr><td>{$s['NOME']}</td><td>{$s['GRUPO']}</td><td>{$s['VITORIAS']}</td>"
