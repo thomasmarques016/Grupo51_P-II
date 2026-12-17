@@ -12,12 +12,12 @@ $consulta = new Consulta;
 $consulta->ligarBD();
 
 // filtros escolhidos
-$fase    = isset($_GET["fase"])    ? $_GET["fase"] : "";
-$selecao = isset($_GET["selecao"]) ? (int) $_GET["selecao"] : 0;
-$data    = isset($_GET["data"])    ? $_GET["data"] : "";
+$fase    = isset($_POST["fase"])    ? $_POST["fase"] : "";
+$selecao = isset($_POST["selecao"]) ? (int) $_POST["selecao"] : 0;
+$data    = isset($_POST["data"])    ? $_POST["data"] : "";
 ?>
 
-<form method="get" action="consulta_jogos.php">
+<form method="post" action="consulta_jogos.php">
     <label for="fase">Fase:</label>
     <select name="fase" id="fase">
         <option value="">-- todas --</option>
