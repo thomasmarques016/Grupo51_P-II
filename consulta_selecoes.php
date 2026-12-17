@@ -2,6 +2,7 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
 <title>FIFAIS - Seleções e classificação</title>
+<link rel="stylesheet" href="estilo.css">
 </head>
 <body>
 <h2>Seleções e classificação</h2>
