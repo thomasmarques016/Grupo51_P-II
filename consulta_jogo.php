@@ -16,7 +16,7 @@ $num_jogo = isset($_POST["jogo"]) ? (int) $_POST["jogo"] : 0;
 $jogo = $consulta->jogo($num_jogo);
 
 if ($jogo == null) {
-    echo "<p class='erro'>Jogo não encontrado.</p>";
+    echo "<p class='erro'>Jogo ainda não foi jogado.</p>";
 } else {
     $resultado = ($jogo["RESULTADO"] == NULL) ? "por jogar" : $jogo["RESULTADO"];
     // sem vencedora pode ser porque empatou ou porque ainda não se jogou
