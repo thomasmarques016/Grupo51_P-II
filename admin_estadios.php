@@ -4,20 +4,22 @@
 <title>FIFAIS - Portal do Administrador</title> <!-- texto que aparece no separador do browser -->
 </head> <!-- acabam as informacoes da pagina -->
 <body> <!-- comeca o conteudo visivel -->
-<h2>Portal do Administrador</h2> <!-- titulo -->
+<h2>Teste</h2> <!-- titulo -->
 <?php
 require('bd_admin.php');
+$estadios = new Admin;
+$estadios -> ligarBD();
 
 ?>
 
 <select name="pais">
     <?php
-    listarPaises();
+    $estadios -> listarPaises();
     ?>
 </select>
 
 <?php
-// 4. fechar a ligação
+$estadios -> fecharBD();
 ?>
 
 </body>
