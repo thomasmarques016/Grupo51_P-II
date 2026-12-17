@@ -87,30 +87,36 @@ class Admin extends BDMundial{
         $result_set = $this->executarSQL($sql);
 
         echo "<table border=1>";
-        echo "<tr><th>Número de jogo</th><th>Data</th><th>Resultado</th><th>Vencedora</th><th>Perdedora</th></tr>";
+        echo "<tr><th>Número de jogo</th><th>Data</th><th>Resultado</th><th>Seleções</th><th>Vencedora</th><th>Apagar</th></tr>";
         while($row = mysqli_fetch_assoc($result_set)){
             echo "<tr>";
             echo "<td>" . $row["NUM_JOGO"] . "</td>";
             echo "<td>" . $row["DATA"] . "</td>";
             echo "<td>" . $row["RESULTADO"] . "</td>";
+            echo "<td>";
+            $this->escreverSelecoes($row["NUM_JOGO"]);
+            echo "</td>";
             echo "<td>" . $row["VENCEDORA"] . "</td>";
             echo "<td>";
-            if($row["VENCEDORA"] != null){
-               $this->escreverSelecaoPerdedora($row["NUM_JOGO"], $row["VENCEDORA"]);
+            if($row["RESULTADO"] == null){
+                echo "<form method='post' action='admin_jogos.php'>";
+                echo "<input type='hidden' name='apagarJogo' value='". $row["NUM_JOGO"] ."'>";
+                echo "<input type='submit' value='Apagar'>";
+                echo "</form>";
             }
-            echo "</tr>";
+            echo "</td>";
             echo "</tr>";
         }
         echo "</table>";
     }
 
-    /*
-    function escreverSelecoes($num){
+    
+    function escreverSelecoes($numJogo){
         $sql = "SELECT NOME
                 FROM selecao
                 WHERE SELECAO_ID IN (SELECT FK_SELECAO_ID
                                     FROM jogo_selecao_disputa
-                                    WHERE FK_JOGO_NUM_JOGO = $num)";
+                                    WHERE FK_JOGO_NUM_JOGO = $numJogo)";
         $result_set = $this->executarSQL($sql);
 
         while($row = mysqli_fetch_assoc($result_set)){
@@ -118,20 +124,28 @@ class Admin extends BDMundial{
         }
     }
 
-    */
+    function apagarJogo($numJogo){
 
-    function escreverSelecaoPerdedora($num, $vencedora){
-        $sql = "SELECT NOME
-                FROM selecao
-                WHERE SELECAO_ID IN (SELECT FK_SELECAO_ID
-                                    FROM jogo_selecao_disputa
-                                    WHERE FK_JOGO_NUM_JOGO = $num) 
-                                    AND NOME != '$vencedora'";
-        
-        $result_set = $this->executarSQL($sql);
+        $result_set = $this->executarSQL("SELECT RESULTADO FROM jogo WHERE NUM_JOGO = $numJogo");
         $row = mysqli_fetch_assoc($result_set);
-        echo $row["NOME"] . "<br>";
+        if ($row["RESULTADO"] != null) {
+            $this->erro = "Não se pode apagar um jogo com resultado.";
+            return false;
+        }
+        
+        $sql = "DELETE FROM jogo_jogador_convocado WHERE FK_JOGO_NUM_JOGO = $numJogo";
+        $this->executarSQL($sql);
+
+        $sql = "DELETE FROM jogo_arbitro_participa WHERE FK_JOGO_NUM_JOGO = $numJogo";
+        $this->executarSQL($sql);
+
+        $sql = "DELETE FROM jogo_selecao_disputa WHERE FK_JOGO_NUM_JOGO = $numJogo";
+        $this->executarSQL($sql);
+
+        $sql = "DELETE FROM jogo WHERE NUM_JOGO = $numJogo AND RESULTADO IS NULL";
+        return $this->executarSQL($sql);
     }
+
 }
 
 ?>

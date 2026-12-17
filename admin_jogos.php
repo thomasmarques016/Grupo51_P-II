@@ -14,6 +14,10 @@ if(isset($_POST["data"])){
     $jogos -> novoJogo($_POST["data"], $_POST["hora"], $_POST["fase"], $_POST["estadio"], $_POST["selecao1"], $_POST["selecao2"]);
 }
 
+if(isset($_POST["apagarJogo"])){
+    $jogos->apagarjogo($_POST["apagarJogo"]);
+}
+
 ?>
 
 
