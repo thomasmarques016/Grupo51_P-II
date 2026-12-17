@@ -4,7 +4,7 @@
 <title>FIFAIS - Portal do Administrador</title> <!-- texto que aparece no separador do browser -->
 </head> <!-- acabam as informacoes da pagina -->
 <body> <!-- comeca o conteudo visivel -->
-<h2>Teste</h2> <!-- titulo -->
+<h2></h2> <!-- titulo -->
 <?php
 require('bd_admin.php');
 $estadios = new Admin;

@@ -11,7 +11,7 @@ class BDMundial {
     /** Cria uma funcao que chamamos para nos ligar a base de dados */
     function ligarBD() {
         // o mysqli_connect liga o php a MariaDB recebendo onde esta a base de dados, com que utilizador o site entra na BD , a password e a base de dados em questao
-        $this->ligacao = mysqli_connect("localhost", "root", "", "bd2627");
+        $this->ligacao = mysqli_connect("localhost", "root", "", "mundialprojeto");
         if (!$this->ligacao) { // se a ligacao falhou retorna -1
         return -1;
         }
