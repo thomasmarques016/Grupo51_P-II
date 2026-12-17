@@ -51,7 +51,7 @@ $data    = isset($_POST["data"])    ? $_POST["data"] : "";
 $jogos = $consulta->jogos($fase, $selecao, $data);
 
 if (count($jogos) > 0) {
-    echo "<table border=1 cellpadding=0 cellspacing=0>\n";
+    echo "<table border=1 cellpadding=6 cellspacing=0>\n";
     echo "<tr><th>Jogo</th><th>Data</th><th>Hora</th><th>Fase</th><th>Estádio</th>"
        . "<th>Localidade</th><th>Seleções</th><th>Resultado</th><th></th></tr>\n";
     foreach ($jogos as $j) {
