@@ -77,5 +77,7 @@ $jogos -> listarJogos();
 $jogos -> fecharBD();
 ?>
 
+<br>
+<a href="admin.php">voltar ao Portal do Administrador</a> | <a href="index.php">voltar ao início</a>
 </body>
 </html>
