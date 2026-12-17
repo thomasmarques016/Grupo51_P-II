@@ -12,7 +12,7 @@ $consulta = new Consulta;
 $consulta->ligarBD();
 
 // número do jogo vindo do link "detalhes"
-$num_jogo = isset($_POST["jogo"]) ? (int) $_POST["jogo"] : 0;
+$num_jogo = isset($_GET["jogo"]) ? (int) $_GET["jogo"] : 0;
 $jogo = $consulta->jogo($num_jogo);
 
 if ($jogo == null) {
