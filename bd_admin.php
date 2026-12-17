@@ -8,9 +8,36 @@ class Admin extends BDMundial{
         $result_set = $this->executarSQL($sql);
 
         while($row = mysqli_fetch_assoc($result_set)){
-            echo "<option>" . $row["NOME_PAIS"] . "</option>";
+            echo "<option value = '". $row["PAIS_ID"] . "'>" . $row["NOME_PAIS"] . "</option>";
         }
 
+    }
+
+    function novoEstadio($denominacao, $localidade, $lotacao, $pais){
+        $sql = "INSERT INTO estadio(DENOMINACAO, LOCALIDADE, LOTACAO, FK_PAIS_ID)
+                VALUES ('$denominacao', '$localidade', $lotacao, $pais)";
+        return $this->executarSQL($sql);
+    }
+
+    function listarEstadios(){
+        $sql = "SELECT DENOMINACAO, LOCALIDADE, LOTACAO, (SELECT NOME_PAIS
+                                                         FROM pais
+                                                         WHERE FK_PAIS_ID = PAIS_ID) AS NOME_PAIS
+        FROM estadio
+        ORDER BY DENOMINACAO";
+        $result_set = $this->executarSQL($sql);
+
+        echo "<table border=1>";
+        echo "<tr><th>Denominação</th><th>Localidade</th><th>Lotação</th><th>País</th></tr>";
+        while($row = mysqli_fetch_assoc($result_set)){
+            echo "<tr>";
+            echo "<td>" . $row["DENOMINACAO"] . "</td>";
+            echo "<td>" . $row["LOCALIDADE"] . "</td>";
+            echo "<td>" . $row["LOTACAO"] . "</td>";
+            echo "<td>" . $row["NOME_PAIS"] . "</td>";
+            echo "</tr>";
+        }
+        echo "</table>";
     }
 
 }
