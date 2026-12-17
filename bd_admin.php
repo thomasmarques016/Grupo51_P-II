@@ -40,6 +40,98 @@ class Admin extends BDMundial{
         echo "</table>";
     }
 
+    function listarEstadiosOpcoes(){
+        $sql = "SELECT ESTADIO_ID, DENOMINACAO FROM estadio ORDER BY DENOMINACAO";
+        $result_set = $this->executarSQL($sql);
+        while($row = mysqli_fetch_assoc($result_set)){
+            echo "<option value = '". $row["ESTADIO_ID"] . "'>" . $row["DENOMINACAO"] . "</option>";
+        }
+
+    }
+
+    function listarSelecoes(){
+        $sql = "SELECT SELECAO_ID, NOME FROM selecao ORDER BY NOME";
+        $result_set = $this->executarSQL($sql);
+        while($row = mysqli_fetch_assoc($result_set)){
+            echo "<option value = '". $row["SELECAO_ID"] . "'>" . $row["NOME"] . "</option>";
+        }
+    }
+
+    function novoJogo($data, $hora, $fase, $estadio, $sel1, $sel2){
+        $result_set = $this->executarSQL("SELECT MAX(NUM_JOGO) + 1 AS NUM FROM jogo");
+        $row = mysqli_fetch_assoc($result_set);
+        $num = $row["NUM"];
+
+        if($sel1 == $sel2){
+            $this->erro = "As duas seleções têm de ser diferentes";
+            return false;
+        }
+
+        $sql = "INSERT INTO jogo(NUM_JOGO, DATA, HORA, FASE, FK_ESTADIO_ID)
+                VALUES ($num, '$data', '$hora', '$fase', $estadio)";
+        $this->executarSQL($sql);
+
+        $sql = "INSERT INTO jogo_selecao_disputa (FK_JOGO_NUM_JOGO, FK_SELECAO_ID)
+        VALUES ($num, $sel1)";
+        $this->executarSQL($sql);
+
+        $sql = "INSERT INTO jogo_selecao_disputa (FK_JOGO_NUM_JOGO, FK_SELECAO_ID)
+        VALUES ($num, $sel2)";
+        return $this->executarSQL($sql);
+    }
+
+    function listarJogos(){
+        $sql = "SELECT NUM_JOGO, DATA, RESULTADO, VENCEDORA
+                FROM jogo
+                ORDER BY NUM_JOGO";
+        $result_set = $this->executarSQL($sql);
+
+        echo "<table border=1>";
+        echo "<tr><th>Número de jogo</th><th>Data</th><th>Resultado</th><th>Vencedora</th><th>Perdedora</th></tr>";
+        while($row = mysqli_fetch_assoc($result_set)){
+            echo "<tr>";
+            echo "<td>" . $row["NUM_JOGO"] . "</td>";
+            echo "<td>" . $row["DATA"] . "</td>";
+            echo "<td>" . $row["RESULTADO"] . "</td>";
+            echo "<td>" . $row["VENCEDORA"] . "</td>";
+            echo "<td>";
+            if($row["VENCEDORA"] != null){
+               $this->escreverSelecaoPerdedora($row["NUM_JOGO"], $row["VENCEDORA"]);
+            }
+            echo "</tr>";
+            echo "</tr>";
+        }
+        echo "</table>";
+    }
+
+    /*
+    function escreverSelecoes($num){
+        $sql = "SELECT NOME
+                FROM selecao
+                WHERE SELECAO_ID IN (SELECT FK_SELECAO_ID
+                                    FROM jogo_selecao_disputa
+                                    WHERE FK_JOGO_NUM_JOGO = $num)";
+        $result_set = $this->executarSQL($sql);
+
+        while($row = mysqli_fetch_assoc($result_set)){
+            echo $row["NOME"] . "<br>";
+        }
+    }
+
+    */
+
+    function escreverSelecaoPerdedora($num, $vencedora){
+        $sql = "SELECT NOME
+                FROM selecao
+                WHERE SELECAO_ID IN (SELECT FK_SELECAO_ID
+                                    FROM jogo_selecao_disputa
+                                    WHERE FK_JOGO_NUM_JOGO = $num) 
+                                    AND NOME != '$vencedora'";
+        
+        $result_set = $this->executarSQL($sql);
+        $row = mysqli_fetch_assoc($result_set);
+        echo $row["NOME"] . "<br>";
+    }
 }
 
 ?>
