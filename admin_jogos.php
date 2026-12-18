@@ -11,11 +11,19 @@ $jogos = new Admin;
 $jogos -> ligarBD();
 
 if(isset($_POST["data"])){
-    $jogos -> novoJogo($_POST["data"], $_POST["hora"], $_POST["fase"], $_POST["estadio"], $_POST["selecao1"], $_POST["selecao2"]);
+    if($jogos -> novoJogo($_POST["data"], $_POST["hora"], $_POST["fase"], $_POST["estadio"], $_POST["selecao1"], $_POST["selecao2"])){
+        echo "<p class='sucesso'>Jogo registado.</p>";
+    } else {
+        echo "<p class='erro'>Erro: " . $jogos->ultimoErro() . "</p>";
+    }
 }
 
 if(isset($_POST["apagarJogo"])){
-    $jogos->apagarjogo($_POST["apagarJogo"]);
+    if($jogos -> apagarJogo($_POST["apagarJogo"])){
+        echo "<p class='sucesso'>Jogo apagado.</p>";
+    } else {
+        echo "<p class='erro'>Erro: " . $jogos->ultimoErro() . "</p>";
+    }
 }
 
 ?>
@@ -25,19 +33,19 @@ if(isset($_POST["apagarJogo"])){
 <form method="post" action="admin_jogos.php">
 
     <label>Data:</label><br/>
-    <input type ="date" name="data">
+    <input type ="date" name="data" required>
     <br/>
 
     <label>Hora: </label><br/>
-    <input type = "time" name = "hora">
+    <input type = "time" name = "hora" required>
     <br/>
 
     <label>Fase: </label><br/>
-    <input type = "text" name = "fase">
+    <input type = "text" name = "fase" required>
     <br/>
 
     <label>Estadio: </label> <br/>
-    <select name="estadio">
+    <select name="estadio" required>
     <?php
     $jogos -> listarEstadiosOpcoes();
     ?>
@@ -47,7 +55,7 @@ if(isset($_POST["apagarJogo"])){
     <br/>
 
     <label>Seleção1: </label> <br/>
-    <select name="selecao1">
+    <select name="selecao1" required>
     <?php
     $jogos -> listarSelecoes();
     ?>
@@ -57,7 +65,7 @@ if(isset($_POST["apagarJogo"])){
     <br/>
 
     <label>Seleção2: </label> <br/>
-    <select name="selecao2">
+    <select name="selecao2" required>
     <?php
     $jogos -> listarSelecoes();
     ?>

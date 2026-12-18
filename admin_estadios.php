@@ -10,7 +10,11 @@ require('bd_admin.php');
 $estadios = new Admin;
 $estadios -> ligarBD();
 if(isset($_POST["denominacao"])){
-    $estadios -> novoEstadio($_POST["denominacao"], $_POST["localidade"], $_POST["lotacao"], $_POST["pais"]);
+    if($estadios -> novoEstadio($_POST["denominacao"], $_POST["localidade"], $_POST["lotacao"], $_POST["pais"])){
+        echo "<p class='sucesso'>Estádio registado.</p>";
+    } else {
+        echo "<p class='erro'>Erro: " . $estadios->ultimoErro() . "</p>";
+    }
 }
 
 ?>
@@ -20,22 +24,22 @@ if(isset($_POST["denominacao"])){
 <form method="post" action="admin_estadios.php">
 
     <label>Denominação:</label><br/>
-    <input type ="text" name="denominacao">
+    <input type ="text" name="denominacao" required>
     <br/>
 
     <label>Localidade: </label><br/>
-    <input type = "text" name = "localidade">
+    <input type = "text" name = "localidade" required>
     <br/>
 
     
 
 
     <label>Lotação: </label><br/>
-    <input type = "number" name = "lotacao">
+    <input type = "number" name = "lotacao" required>
     <br/>
 
     <label>País: </label> <br/>
-    <select name="pais">
+    <select name="pais" required>
     <?php
     $estadios -> listarPaises();
     ?>
