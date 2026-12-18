@@ -58,7 +58,7 @@ class Admin extends BDMundial{
     }
 
     function novoJogo($data, $hora, $fase, $estadio, $sel1, $sel2){
-        $result_set = $this->executarSQL("SELECT MAX(NUM_JOGO) + 1 AS NUM FROM jogo");
+        $result_set = $this->executarSQL("SELECT IFNULL(MAX(NUM_JOGO), 0) + 1 AS NUM FROM jogo");
         $row = mysqli_fetch_assoc($result_set);
         $num = $row["NUM"];
 
@@ -128,7 +128,8 @@ class Admin extends BDMundial{
 
         $result_set = $this->executarSQL("SELECT RESULTADO FROM jogo WHERE NUM_JOGO = $numJogo");
         $row = mysqli_fetch_assoc($result_set);
-        if ($row["RESULTADO"] != null) {
+
+        if ($row == null || $row["RESULTADO"] != null) {
             $this->erro = "Não se pode apagar um jogo com resultado.";
             return false;
         }
