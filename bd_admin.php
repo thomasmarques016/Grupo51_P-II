@@ -40,6 +40,27 @@ class Admin extends BDMundial{
         echo "</table>";
     }
 
+    function listarEstadiosOpcoes(){
+        $sql = "SELECT ESTADIO_ID, DENOMINACAO FROM estadio ORDER BY DENOMINACAO";
+        $result_set = $this->executarSQL($sql);
+        while($row = mysqli_fetch_assoc($result_set)){
+            echo "<option value = '". $row["ESTADIO_ID"] . "'>" . $row["DENOMINACAO"] . "</option>";
+        }
+
+    }
+
+    function listarSelecoes(){
+        $sql = "SELECT SELECAO_ID, NOME FROM selecao ORDER BY NOME";
+        $result_set = $this->executarSQL($sql);
+        while($row = mysqli_fetch_assoc($result_set)){
+            echo "<option value = '". $row["SELECAO_ID"] . "'>" . $row["NOME"] . "</option>";
+        }
+    }
+
+    /*function novoJogo(){
+        $sql = "INSERT INTO jogo("
+    }*/
+
 }
 
 ?>
